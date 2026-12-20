@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUVRAJ AI CHATBOT</title>
+<style>
+body {
+  background:#101827;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+h1 {color:#00e5ff;}
+#chat {
+  background:#1e293b;
+  padding:15px;
+  border-radius:15px;
+  min-height:250px;
+  text-align:left;
+  margin:20px auto;
+  max-width:500px;
+}
+input {
+  padding:14px;
+  width:65%;
+  border-radius:8px;
+  border:0;
+}
+button {
+  padding:14px;
+  background:#00bcd4;
+  border:0;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<h1>🤖 YUVRAJ AI</h1>
+<p>Welcome to my chatbot!</p>
+
+<div id="chat">
+<p>🤖 YUVRAJ AI: नमस्ते! मुझसे कुछ पूछिए।</p>
+</div>
+
+<input id="msg" placeholder="अपना मैसेज लिखें">
+<button onclick="send()">Send</button>
+
+<script>
+function send() {
+  let box = document.getElementById("chat");
+  let input = document.getElementById("msg");
+  let msg = input.value.trim().toLowerCase();
+
+  if (!msg) return;
+
+  box.innerHTML += "<p>👤 You: " + 
+    msg.replace(/[&<>"']/g, "") + "</p>";
+
+  let reply = "माफ कीजिए, मैं अभी यह जवाब नहीं जानता।";
+
+  if (msg.includes("hello") || msg.includes("hi"))
+    reply = "Hello! Welcome to YUVRAJ AI!";
+  else if (msg.includes("नाम"))
+    reply = "मेरा नाम YUVRAJ AI है।";
+  else if (msg.includes("कैसे हो"))
+    reply = "मैं बिल्कुल ठीक हूँ!";
+  else if (msg.includes("नमस्ते"))
+    reply = "नमस्ते! आपका स्वागत है।";
+  else if (msg.includes("युवराज"))
+    reply = "युवराज इस प्रोजेक्ट के निर्माता हैं!";
+  else if (msg.includes("bye"))
+    reply = "फिर मिलेंगे! धन्यवाद।";
+
+  box.innerHTML += "<p>🤖 AI: " + reply + "</p>";
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
